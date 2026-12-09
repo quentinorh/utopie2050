@@ -1,3 +1,5 @@
 Bugsnag.configure do |config|
-  config.api_key = "412b86730e7d4f1b0e9f63f5dd2d8a7f"
+  # The API key is read from ENV["BUGSNAG_API_KEY"] by the gem itself.
+  # Only production reports errors: test and development runs stay local.
+  config.enabled_release_stages = %w[production]
 end
