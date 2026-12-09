@@ -1,5 +1,7 @@
 module Admin
   class EventCodesController < ApplicationController
+    include AdminAuthorizable
+
     def index
       @event_codes = EventCode.all
     end

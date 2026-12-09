@@ -1,4 +1,17 @@
 module ApplicationHelper
+  COVER_FALLBACK_SVG = %(<svg class="cover-svg-fallback" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100%" height="100%" fill="hsl(0, 0%, 13%)"></rect></svg>).html_safe.freeze
+
+  # SVG de couverture filtré (voir CoverSvgSanitizer), ou un fond neutre
+  # si la couverture est absente ou inutilisable.
+  def cover_svg(markup)
+    return COVER_FALLBACK_SVG if markup.blank?
+
+    sanitized = Rails.cache.fetch(["cover_svg", Digest::SHA256.hexdigest(markup.to_s)]) do
+      CoverSvgSanitizer.call(markup).to_s
+    end
+    sanitized.present? ? sanitized.html_safe : COVER_FALLBACK_SVG
+  end
+
   def open_graph_image_url_for(post)
     post.social_image_url.presence || default_open_graph_image_url
   end

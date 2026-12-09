@@ -2,9 +2,7 @@
   <div class="relative aspect-[3/4]" data-controller="dropdown">
     <div class="absolute inset-0 overflow-hidden rounded-xl bg-gray-950/[0.03] dark:bg-white/[0.03] ring-1 ring-gray-950/5 dark:ring-white/5">
       <%= link_to admin_pending_post_path(pending), class: "absolute inset-0 z-0 flex", aria: { label: pending.title.presence || "Texte en attente" } do %>
-        <% if pending.payload["cover"].present? %>
-          <div class="size-full [&>svg]:size-full"><%= pending.payload["cover"].html_safe %></div>
-        <% end %>
+        <div class="size-full [&>svg]:size-full"><%= cover_svg(pending.payload["cover"]) %></div>
       <% end %>
     </div>
 
