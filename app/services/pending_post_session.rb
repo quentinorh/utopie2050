@@ -220,7 +220,7 @@ class PendingPostSession
         "title" => post[:title].to_s.strip,
         "body" => post[:body].to_s,
         "draft" => cast_draft(post[:draft]),
-        "cover" => post[:cover],
+        "cover" => CoverSvgSanitizer.call(post[:cover]),
         "pattern_settings" => post[:pattern_settings],
         "color" => post[:color],
         "event_code" => post[:event_code].to_s.strip.presence,

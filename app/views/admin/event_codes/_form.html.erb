@@ -1,6 +1,9 @@
 <turbo-frame id="event_code_form">
   <%= form_with(model: [:admin, @event_code], class: "bg-white p-6 rounded-lg shadow-md") do |form| %>
     <div class="space-y-4">
+      <% if @event_code.errors.any? %>
+        <p class="rounded-md bg-red-50 p-3 text-sm text-red-700"><%= @event_code.errors.full_messages.to_sentence %></p>
+      <% end %>
       <div>
         <%= form.label :code, class: "block text-sm font-medium text-gray-700" %>
         <%= form.text_field :code, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm" %>

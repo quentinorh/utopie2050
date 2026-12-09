@@ -15,10 +15,10 @@
 
       <%# SVG cover %>
       <div class="index-card__svg">
-        <% if post.cover.present? %>
-          <%= post.cover.html_safe %>
-        <% elsif post.cover_image.present? %>
+        <% if post.cover.blank? && post.cover_image.attached? %>
           <%= cl_image_tag post.cover_image.key, format: :webp, crop: :fill, aspect_ratio: "4:5", width: 500, class: "w-full h-full object-cover" %>
+        <% else %>
+          <%= cover_svg(post.cover) %>
         <% end %>
       </div>
 

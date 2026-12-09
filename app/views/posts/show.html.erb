@@ -54,10 +54,11 @@
 
       <% if @post.event_code_details %>
         <div class="show-event-code font-mono text-xs mt-sm">
-          <% if @post.event_code_details[:link].present? %>
+          <% if @post.event_code_details[:link].to_s.match?(%r{\Ahttps?://}i) %>
             <%= link_to @post.event_code_details[:link],
                         class: "text-xs",
                         target: "_blank",
+                        rel: "noopener noreferrer",
                         style: "color: #{@post.event_code_details[:color]};" do %>
               <%= @post.event_code_details[:text] %>
             <% end %>

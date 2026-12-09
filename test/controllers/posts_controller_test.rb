@@ -222,6 +222,26 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     assert_equal 0, PendingPost.where(email: "perdu@example.com").count
   end
 
+  test "un futur sans couverture s'affiche avec un fond neutre" do
+    author = build_user(email: "sans-cover@example.com", username: "Sans Cover")
+    published = author.posts.create!(title: "Sans couverture", body: "Texte.", draft: false)
+
+    get post_path(published)
+
+    assert_response :success
+    assert_includes response.body, "cover-svg-fallback"
+  end
+
+  test "une couverture piégée est nettoyée avant enregistrement" do
+    evil = %(<svg viewBox="0 0 250 350" onload="alert(1)"><script>alert(2)</script><rect width="1" height="1"/></svg>)
+    post stage_posts_path, params: { post: { title: "Piège", body: "Texte.", draft: "0", cover: evil } }
+
+    cover = PendingPostSession.fetch(session)["cover"]
+    assert_includes cover, "<rect"
+    refute_includes cover, "onload"
+    refute_includes cover, "script"
+  end
+
   private
 
   def stage_guest_post

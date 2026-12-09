@@ -2,9 +2,7 @@
   <div class="relative aspect-[3/4]">
     <div class="absolute inset-0 overflow-hidden rounded-xl bg-gray-950/[0.03] dark:bg-white/[0.03] ring-1 ring-gray-950/5 dark:ring-white/5">
       <%= link_to post_path(post), class: "absolute inset-0 z-0 flex", aria: { label: post.title } do %>
-        <% if post.cover.present? %>
-          <div class="size-full [&>svg]:size-full"><%= post.cover.html_safe %></div>
-        <% end %>
+        <div class="size-full [&>svg]:size-full"><%= cover_svg(post.cover) %></div>
       <% end %>
     </div>
 

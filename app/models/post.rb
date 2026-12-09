@@ -9,6 +9,7 @@ class Post < ApplicationRecord
   has_many :favorited_by, through: :favorites, source: :user
   has_many :reports, dependent: :destroy
   belongs_to :event_code, optional: true
+  before_validation :sanitize_cover
   before_save :update_color_from_pattern_settings, :set_reading_time, :clean_body
 
   accepts_nested_attributes_for :chapters, allow_destroy: true
@@ -94,11 +95,19 @@ class Post < ApplicationRecord
 
   private
 
+  # La couverture arrive du navigateur et sera affichée sans échappement.
+  def sanitize_cover
+    self.cover = CoverSvgSanitizer.call(cover) if will_save_change_to_cover?
+  end
+
   def update_color_from_pattern_settings
-    if pattern_settings.present?
-      settings = JSON.parse(pattern_settings)
-      self.color = "hsl(#{settings['hue']}, 100%, 50%)" if settings['hue'].present?
-    end
+    return if pattern_settings.blank?
+
+    settings = JSON.parse(pattern_settings)
+    hue = settings["hue"] if settings.is_a?(Hash)
+    self.color = "hsl(#{format('%g', hue.to_f.round(2))}, 100%, 50%)" if hue.is_a?(Numeric) || hue.to_s.match?(/\A-?\d+(\.\d+)?\z/)
+  rescue JSON::ParserError
+    nil
   end
 
   def set_reading_time
